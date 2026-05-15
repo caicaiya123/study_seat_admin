@@ -74,6 +74,7 @@ POST /api/v1/auth/login
 - 与 2 号确认真实登录接口路径和返回字段。
 - 与 2 号确认 `menus`、`buttons` 编码是否与前端一致。
 - 与 2 号确认可选用户列表接口 `GET /api/v1/admin/users`；如果暂不提供，页面可用手动授权模式。
+- 与 2 号对接时可直接使用 `docs/backend-integration.md`。
 - MySQL 对接建议见 `docs/mysql-api-contract.md`。
 - 与 5 号确认构建/部署命令和环境变量。
 - 推送到华为云 CodeArts Repo 后，将提交关联到 DevCloud 工作项。
