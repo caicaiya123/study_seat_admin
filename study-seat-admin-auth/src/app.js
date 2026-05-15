@@ -6,7 +6,8 @@
     profile: "studySeatAdmin.profile",
     permissions: "studySeatAdmin.permissions",
     apiMode: "studySeatAdmin.apiMode",
-    apiBase: "studySeatAdmin.apiBase"
+    apiBase: "studySeatAdmin.apiBase",
+    mockDb: "studySeatAdmin.mockDb"
   };
 
   const ENDPOINTS = {
@@ -792,6 +793,7 @@
     dom.main.innerHTML = `
       <div class="toolbar">
         <div class="muted">用户授权提交后，用户刷新权限上下文即可看到新的菜单和按钮。</div>
+        ${canButton("user-role-save") ? `<button type="button" class="primary-action" data-user-auth-manual>手动授权</button>` : ""}
       </div>
       ${renderTable([
         ["user_id", "用户ID"],
@@ -801,6 +803,8 @@
         ["actions", "操作", (row) => canButton("user-role-save") ? `<button type="button" class="table-action primary" data-user-auth="${row.user_id}">授权</button>` : actionWrap([])]
       ], state.users)}
     `;
+    const manual = dom.main.querySelector("[data-user-auth-manual]");
+    if (manual) manual.addEventListener("click", () => openUserAuthModal(null));
     dom.main.querySelectorAll("[data-user-auth]").forEach((button) => {
       button.addEventListener("click", () => openUserAuthModal(findById(state.users, "user_id", button.dataset.userAuth)));
     });
@@ -925,7 +929,7 @@
   }
 
   const MockApi = (function createMockApi() {
-    let db = seedData();
+    let db = loadMockDb();
 
     const accounts = {
       admin: {
@@ -972,7 +976,11 @@
 
     function request({ endpoint, method, params, body, token }) {
       return new Promise((resolve) => {
-        window.setTimeout(() => resolve(route(endpoint, method, params, body, token)), 120);
+        window.setTimeout(() => {
+          const response = route(endpoint, method, params, body, token);
+          if (method !== "GET" && response.code === 0) saveMockDb(db);
+          resolve(response);
+        }, 120);
       });
     }
 
@@ -1323,6 +1331,15 @@
         { param_key: "checkin_timeout_minutes", label: "签到超时分钟", value: 15, description: "开始后未签到自动取消的分钟数" }
       ]
     };
+  }
+
+  function loadMockDb() {
+    const db = readJson(STORAGE.mockDb, null);
+    return db || seedData();
+  }
+
+  function saveMockDb(db) {
+    localStorage.setItem(STORAGE.mockDb, JSON.stringify(db));
   }
 
   function renderTable(columns, rows) {
