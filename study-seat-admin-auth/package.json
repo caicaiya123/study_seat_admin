@@ -1,0 +1,10 @@
+{
+  "name": "study-seat-admin-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Admin web and RBAC module for the study seat reservation system.",
+  "scripts": {
+    "start": "python3 -m http.server 5173 --directory .",
+    "check": "node --check src/app.js"
+  }
+}

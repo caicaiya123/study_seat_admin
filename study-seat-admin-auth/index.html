@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自习座位预约系统管理端</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+    <section id="login-screen" class="login-screen">
+      <form id="login-form" class="login-panel">
+        <div class="brand-row">
+          <div class="brand-mark">座</div>
+          <div>
+            <h1>管理端</h1>
+            <p>自习座位预约系统</p>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>账号</span>
+          <input id="login-username" name="username" autocomplete="username" value="admin" required>
+        </label>
+
+        <label class="field">
+          <span>密码</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" value="admin123" required>
+        </label>
+
+        <label class="field">
+          <span>接口模式</span>
+          <select id="api-mode" name="api_mode">
+            <option value="mock">Mock 演示</option>
+            <option value="real">真实接口</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>接口基址</span>
+          <input id="api-base" name="api_base" value="http://localhost:8000/api/v1">
+        </label>
+
+        <button class="primary-action" type="submit">登录</button>
+
+        <div class="quick-login" aria-label="Mock 快速账号">
+          <button type="button" data-fill-account="admin">全权限</button>
+          <button type="button" data-fill-account="room_admin">资源管理员</button>
+          <button type="button" data-fill-account="viewer">只读</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small">座</div>
+          <div>
+            <strong>管理端</strong>
+            <span>Admin Console</span>
+          </div>
+        </div>
+        <nav id="sidebar-menu" class="sidebar-menu" aria-label="管理菜单"></nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="view-kicker" class="view-kicker">Dashboard</p>
+            <h2 id="view-title">首页</h2>
+          </div>
+          <div class="topbar-actions">
+            <span id="connection-badge" class="connection-badge">Mock</span>
+            <span id="current-user" class="current-user"></span>
+            <button id="logout-button" class="ghost-action" type="button">退出</button>
+          </div>
+        </header>
+
+        <main id="main-view" class="main-view" tabindex="-1"></main>
+      </section>
+    </div>
+
+    <dialog id="modal" class="modal">
+      <form id="modal-form" method="dialog" class="modal-panel">
+        <header class="modal-header">
+          <h3 id="modal-title"></h3>
+          <button id="modal-close" class="icon-action" type="button" aria-label="关闭">×</button>
+        </header>
+        <div id="modal-body" class="modal-body"></div>
+        <footer id="modal-footer" class="modal-footer"></footer>
+      </form>
+    </dialog>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
